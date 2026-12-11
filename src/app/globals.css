@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #EDF5FC;
+  --ivory-deep: #DCEBFB;
+  --ink: #142233;
+  --gold: #2D6FA8;
+  --gold-dark: #1E4E79;
+  --cloud-white: #F8FBFF;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-inter), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), "Cormorant Garamond", var(--font-newsreader), Newsreader, Georgia, serif;
+}
+
+.hero-display-heading {
+  font-family: var(--font-serif), "Cormorant Garamond", var(--font-newsreader), Newsreader, Georgia, serif;
+  font-size: clamp(3rem, 7.6vw, 114.744px);
+  font-weight: 500;
+  line-height: clamp(2.9rem, 7.2vw, 109.007px);
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pinRipple {
+  0% { transform: scale(0.4); opacity: 0.85; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.13); opacity: 0.2; }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 90s linear infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.animate-pin-ripple {
+  animation: pinRipple 2.4s ease-out infinite;
+}
+
+.animate-seal-pulse {
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes cloudDriftSlow {
+  0% { transform: translateX(-4%); }
+  50% { transform: translateX(4%); }
+  100% { transform: translateX(-4%); }
+}
+
+@keyframes cloudDriftFast {
+  0% { transform: translateX(5%); }
+  50% { transform: translateX(-5%); }
+  100% { transform: translateX(5%); }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 24s ease-in-out infinite;
+}
+
+.animate-cloud-fast {
+  animation: cloudDriftFast 16s ease-in-out infinite;
+}

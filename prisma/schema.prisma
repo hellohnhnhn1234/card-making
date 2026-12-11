@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  invitations  Invitation[]
+}
+
+model Invitation {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category         String   @default("wedding")
+  templateId       String   @default("ivory-royale")
+  title            String
+  subtitle         String
+  hostLine         String
+  eventDate        String
+  venueName        String
+  venueAddress     String
+  mapUrl           String
+  storyQuote       String
+  coverImage       String   @default("/assets/couple-hero.jpg")
+  accentColor      String   @default("#B69558")
+  animationStyle   String   @default("gatefold")
+  particlesEnabled Boolean  @default(true)
+  eventsJson       String   @default("[]")
+  published        Boolean  @default(true)
+  views            Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  rsvps            Rsvp[]
+}
+
+model Rsvp {
+  id           String     @id @default(cuid())
+  invitationId String
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  guestName    String
+  email        String     @default("")
+  attending    String     @default("yes")
+  guestCount   Int        @default(1)
+  message      String     @default("")
+  createdAt    DateTime   @default(now())
+}

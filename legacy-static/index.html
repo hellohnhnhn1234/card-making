@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav &amp; Meera — Wedding Invitation</title>
+  <meta name="description" content="Together with their families, Aarav &amp; Meera invite you to share in the joy of their wedding celebration on Sunday, 14th February 2027." />
+
+  <!-- Google Fonts: Luxury Editorial Serif, Calligraphic Script & Clean UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Paper Grain Texture Overlay -->
+  <svg class="paper-grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)" />
+  </svg>
+
+  <!-- Ambient Floating Petals / Confetti Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       GATEFOLD ENVELOPE OPENING CURTAIN
+       ========================================================= -->
+  <div id="envelope-curtain" class="envelope-curtain" role="dialog" aria-modal="true" aria-label="Wedding Invitation Cover">
+    <div class="curtain-half curtain-top">
+      <div class="curtain-frame curtain-frame-top">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+      </div>
+      <div class="curtain-top-content">
+        <p class="eyebrow">SAVE THE DATE</p>
+        <div class="ornament-line" aria-hidden="true">
+          <span></span><i></i><span></span>
+        </div>
+        <h1 class="curtain-script">You’re invited</h1>
+        <p class="curtain-couple">AARAV &amp; MEERA</p>
+      </div>
+    </div>
+
+    <div class="curtain-crease" aria-hidden="true"></div>
+
+    <!-- Center Wax Seal / Open Button -->
+    <button id="open-invite-btn" class="wax-seal-btn" type="button" aria-label="Open wedding invitation">
+      <span class="wax-seal-ring"></span>
+      <span class="wax-seal-inner">
+        <span class="seal-monogram">A &amp; M</span>
+        <span class="seal-cta">TAP TO OPEN</span>
+      </span>
+    </button>
+
+    <div class="curtain-half curtain-bottom">
+      <div class="curtain-frame curtain-frame-bottom">
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+      </div>
+      <div class="curtain-bottom-content">
+        <p class="curtain-date">14 . 02 . 27</p>
+        <p class="curtain-venue">THE GRAND BHAVAN</p>
+        <p class="curtain-city">AHMEDABAD</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN INVITATION CANVAS
+       ========================================================= -->
+  <main id="invitation-main" class="invitation-main" aria-hidden="true">
+    <!-- Decorative Rotating Mandala Watermark -->
+    <div class="mandala-bg" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 4" />
+        <circle cx="100" cy="100" r="74" stroke="currentColor" stroke-width="0.5" />
+        <circle cx="100" cy="100" r="54" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 3" />
+        <g stroke="currentColor" stroke-width="0.5">
+          <path d="M100 8 C112 36, 112 64, 100 92 C88 64, 88 36, 100 8Z" />
+          <path d="M100 192 C112 164, 112 136, 100 108 C88 136, 88 164, 100 192Z" />
+          <path d="M8 100 C36 88, 64 88, 92 100 C64 112, 36 112, 8 100Z" />
+          <path d="M192 100 C164 88, 136 88, 108 100 C136 112, 164 112, 192 100Z" />
+          <path d="M35 35 C62 48, 82 68, 95 95 C68 82, 48 62, 35 35Z" />
+          <path d="M165 165 C138 152, 118 132, 105 105 C132 118, 152 138, 165 165Z" />
+          <path d="M165 35 C152 62, 132 82, 105 95 C118 68, 138 48, 165 35Z" />
+          <path d="M35 165 C48 138, 68 118, 95 105 C82 132, 62 152, 35 165Z" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="section hero-section">
+      <img
+        src="assets/floral-corner.jpg"
+        alt=""
+        class="floral-accent floral-top-right"
+        aria-hidden="true"
+      />
+
+      <div class="hero-content">
+        <p class="eyebrow hero-stagger" style="--delay: 0.1s">SAVE THE DATE</p>
+        <p class="hero-date hero-stagger" style="--delay: 0.25s">14 . 02 . 27</p>
+
+        <div class="hero-illustration-wrap hero-stagger" style="--delay: 0.4s">
+          <div class="arch-glow" aria-hidden="true"></div>
+          <img
+            src="assets/couple-hero.jpg"
+            alt="Watercolor illustration of Aarav and Meera in wedding attire"
+            class="hero-couple-img"
+          />
+        </div>
+
+        <p class="eyebrow hero-stagger" style="--delay: 0.55s">JOIN US FOR THE WEDDING CELEBRATION OF</p>
+        <h2 class="couple-title hero-stagger" style="--delay: 0.7s">
+          <span>Aarav</span>
+          <span class="ampersand">&amp;</span>
+          <span>Meera</span>
+        </h2>
+
+        <div class="ceremony-pill hero-stagger" style="--delay: 0.85s">
+          <span class="ceremony-pill-label">WEDDING CEREMONY &amp; RECEPTION</span>
+          <span class="ceremony-pill-date">14 February 2027</span>
+          <span class="ceremony-pill-time">SUNDAY &middot; 7:00 PM ONWARDS</span>
+        </div>
+
+        <a href="#blessings" class="scroll-cue hero-stagger" style="--delay: 1s" aria-label="Scroll to invitation details">
+          <span>SCROLL</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAMILY BLESSINGS & INVITATION COPY -->
+    <section id="blessings" class="section blessings-section">
+      <div class="container">
+        <div class="filigree-divider reveal" aria-hidden="true">
+          <svg viewBox="0 0 180 28" fill="none">
+            <path d="M10 14 H68 M112 14 H170" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+            <path d="M90 3 C96 9, 102 14, 90 25 C78 14, 84 9, 90 3Z" stroke="currentColor" stroke-width="1" />
+            <circle cx="75" cy="14" r="2" fill="currentColor" />
+            <circle cx="105" cy="14" r="2" fill="currentColor" />
+          </svg>
+        </div>
+
+        <p class="eyebrow reveal">WITH THE BLESSINGS OF OUR FAMILIES</p>
+        <blockquote class="invitation-quote reveal">
+          Together with their families, we invite you to share in the joy of our wedding — an evening of blessings, laughter, music, and cherished memories.
+        </blockquote>
+
+        <div class="featured-datetime reveal">
+          <p class="featured-date">Sunday, 14th February 2027</p>
+          <p class="featured-time">7:00 PM ONWARDS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE COUPLE (ARCH-FRAMED CARDS) -->
+    <section id="couple" class="section couple-section">
+      <div class="container">
+        <p class="eyebrow reveal">TWO SOULS &middot; ONE JOURNEY</p>
+        <h2 class="section-heading reveal">The Couple</h2>
+        <div class="filigree-divider reveal" aria-hidden="true">
+          <svg viewBox="0 0 180 28" fill="none">
+            <path d="M10 14 H68 M112 14 H170" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+            <path d="M90 3 C96 9, 102 14, 90 25 C78 14, 84 9, 90 3Z" stroke="currentColor" stroke-width="1" />
+            <circle cx="75" cy="14" r="2" fill="currentColor" />
+            <circle cx="105" cy="14" r="2" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="couple-grid">
+          <article class="couple-card reveal">
+            <div class="arch-frame">
+              <span class="arch-monogram">M</span>
+              <span class="arch-subtitle">Grace &amp; Quiet Light</span>
+            </div>
+            <p class="eyebrow small">THE BRIDE</p>
+            <h3 class="person-name">Meera <span class="person-surname">Desai</span></h3>
+            <p class="person-bio">
+              Daughter of Mr. &amp; Mrs. Rajesh Desai — a heart full of warmth, curiosity, and timeless grace.
+            </p>
+          </article>
+
+          <article class="couple-card reveal" style="--reveal-delay: 0.15s">
+            <div class="arch-frame">
+              <span class="arch-monogram">A</span>
+              <span class="arch-subtitle">Kindness &amp; Devotion</span>
+            </div>
+            <p class="eyebrow small">THE GROOM</p>
+            <h3 class="person-name">Aarav <span class="person-surname">Mehta</span></h3>
+            <p class="person-bio">
+              Son of Mr. &amp; Mrs. Vikram Mehta — steady, thoughtful, and endlessly devoted to the ones he loves.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE COUNTDOWN SECTION -->
+    <section id="countdown" class="section countdown-section">
+      <div class="container">
+        <p class="eyebrow reveal">COUNTING EVERY MOMENT</p>
+        <h2 class="section-heading reveal">Until We Say Forever</h2>
+
+        <div class="countdown-card reveal" aria-live="polite">
+          <div class="countdown-grid">
+            <div class="countdown-tile">
+              <span id="cd-days" class="cd-number">00</span>
+              <span class="cd-label">DAYS</span>
+            </div>
+            <span class="cd-dot" aria-hidden="true">&middot;</span>
+            <div class="countdown-tile">
+              <span id="cd-hours" class="cd-number">00</span>
+              <span class="cd-label">HOURS</span>
+            </div>
+            <span class="cd-dot" aria-hidden="true">&middot;</span>
+            <div class="countdown-tile">
+              <span id="cd-minutes" class="cd-number">00</span>
+              <span class="cd-label">MINUTES</span>
+            </div>
+            <span class="cd-dot" aria-hidden="true">&middot;</span>
+            <div class="countdown-tile">
+              <span id="cd-seconds" class="cd-number">00</span>
+              <span class="cd-label">SECONDS</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="countdown-caption reveal">Your presence is the greatest blessing we could ask for.</p>
+      </div>
+    </section>
+
+    <!-- THE VENUE & STYLIZED PARCHMENT MAP -->
+    <section id="venue" class="section venue-section">
+      <div class="container">
+        <div class="filigree-divider reveal" aria-hidden="true">
+          <svg viewBox="0 0 180 28" fill="none">
+            <path d="M10 14 H68 M112 14 H170" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+            <path d="M90 3 C96 9, 102 14, 90 25 C78 14, 84 9, 90 3Z" stroke="currentColor" stroke-width="1" />
+          </svg>
+        </div>
+
+        <p class="eyebrow reveal">THE VENUE</p>
+        <h2 class="venue-title reveal">The Grand Bhavan</h2>
+        <p class="venue-address reveal">
+          Sardar Patel Road, Navrangpura,<br />
+          Ahmedabad, Gujarat 380009
+        </p>
+
+        <!-- Stylized Vintage Parchment Vector Map Card -->
+        <div class="map-card reveal">
+          <svg class="parchment-map" viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized map of The Grand Bhavan in Navrangpura, Ahmedabad">
+            <rect width="600" height="340" fill="#EFE7D6" />
+            <!-- Subtle Parkland & Blocks -->
+            <path d="M0 0 H190 L165 110 H0 Z" fill="#E6DEC9" />
+            <path d="M220 0 H430 L400 95 H200 Z" fill="#E8E0CD" />
+            <path d="M460 0 H600 V135 H435 Z" fill="#E3DAC4" />
+            <path d="M0 145 H155 L130 340 H0 Z" fill="#E8E0CD" />
+            <path d="M185 135 H395 L370 255 H160 Z" fill="#E3DAC4" />
+            <path d="M425 160 H600 V340 H395 Z" fill="#E7DFCC" />
+            <!-- Winding River -->
+            <path
+              d="M495 -10 C455 75, 535 145, 475 230 C435 285, 465 320, 445 355"
+              fill="none"
+              stroke="#D8CDB4"
+              stroke-width="34"
+              stroke-linecap="round"
+            />
+            <path
+              d="M495 -10 C455 75, 535 145, 475 230 C435 285, 465 320, 445 355"
+              fill="none"
+              stroke="#CFC2A4"
+              stroke-width="2"
+              stroke-dasharray="6 6"
+            />
+            <!-- Road Network -->
+            <g stroke="#FAF7F0" stroke-linecap="round" fill="none">
+              <path d="M-10 120 L610 155" stroke-width="12" />
+              <path d="M210 -10 L145 350" stroke-width="10" />
+              <path d="M445 -10 L380 350" stroke-width="9" />
+              <path d="M-10 255 L410 275" stroke-width="8" />
+              <path d="M180 65 L430 85" stroke-width="6" />
+            </g>
+            <!-- Fine Gold Road Centerlines -->
+            <g stroke="#C9B38C" stroke-width="1" stroke-dasharray="4 5" fill="none" opacity="0.65">
+              <path d="M-10 120 L610 155" />
+              <path d="M210 -10 L145 350" />
+            </g>
+            <!-- Subtle Map Labels -->
+            <text x="58" y="108" fill="#8C7D65" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="2">NAVRANGPURA</text>
+            <text x="235" y="128" fill="#8C7D65" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="2" transform="rotate(3 235 128)">SARDAR PATEL RD</text>
+          </svg>
+
+          <!-- Pulsing Gold Pin -->
+          <div class="map-pin-wrap" aria-hidden="true">
+            <span class="pin-pulse"></span>
+            <span class="pin-pulse pin-pulse-2"></span>
+            <div class="pin-marker">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" />
+              </svg>
+            </div>
+          </div>
+
+          <a
+            href="https://maps.google.com/?q=Navrangpura,Ahmedabad,Gujarat+380009"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-overlay-btn"
+          >
+            OPEN IN MAPS
+          </a>
+        </div>
+
+        <a
+          href="https://maps.google.com/?q=Navrangpura,Ahmedabad,Gujarat+380009"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline reveal"
+        >
+          GET DIRECTIONS
+        </a>
+      </div>
+    </section>
+
+    <!-- SAVE THE DATE / CALENDAR & RSVP SECTION -->
+    <section id="calendar" class="section calendar-section">
+      <div class="container">
+        <div class="filigree-divider reveal" aria-hidden="true">
+          <svg viewBox="0 0 180 28" fill="none">
+            <path d="M10 14 H68 M112 14 H170" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
+            <path d="M90 3 C96 9, 102 14, 90 25 C78 14, 84 9, 90 3Z" stroke="currentColor" stroke-width="1" />
+          </svg>
+        </div>
+
+        <p class="eyebrow reveal">KEEP THE EVENING FREE</p>
+
+        <div class="calendar-actions reveal">
+          <button id="download-ics-btn" type="button" class="btn btn-dark">
+            ADD TO CALENDAR
+          </button>
+          <a
+            id="google-cal-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            GOOGLE CALENDAR
+          </a>
+          <button id="open-rsvp-btn" type="button" class="btn btn-gold">
+            RSVP FOR THE EVENING
+          </button>
+        </div>
+
+        <p class="calendar-note reveal">A reminder will nudge you a day before.</p>
+      </div>
+    </section>
+
+    <!-- ATMOSPHERIC MARIGOLD & FAIRY LIGHTS FOOTER -->
+    <footer class="closing-footer">
+      <div class="footer-backdrop">
+        <img src="assets/venue-bokeh.jpg" alt="" class="footer-bokeh-img" aria-hidden="true" />
+        <div class="footer-fade-top" aria-hidden="true"></div>
+      </div>
+
+      <div class="footer-content reveal">
+        <p class="eyebrow">SEE YOU THERE</p>
+        <h2 class="couple-title footer-couple">
+          <span>Aarav</span>
+          <span class="ampersand">&amp;</span>
+          <span>Meera</span>
+        </h2>
+        <p class="footer-meta">14.02.27 &middot; THE GRAND BHAVAN</p>
+        <p class="footer-blessing">With love from the Mehta &amp; Desai Families</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       STICKY FLOATING BOTTOM ACTION PILL BAR
+       ========================================================= -->
+  <nav id="floating-bar" class="floating-bar" aria-label="Quick invitation actions">
+    <button id="bar-save-date" type="button" class="bar-btn bar-btn-dark">SAVE DATE</button>
+    <a
+      href="https://maps.google.com/?q=Navrangpura,Ahmedabad,Gujarat+380009"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="bar-btn bar-btn-light"
+    >
+      DIRECTIONS
+    </a>
+    <button id="bar-share" type="button" class="bar-btn bar-btn-circle" aria-label="Share invitation">
+      SHARE
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       RSVP MODAL
+       ========================================================= -->
+  <div id="rsvp-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rsvp-title" hidden>
+    <div class="modal-card">
+      <button id="close-rsvp-btn" type="button" class="modal-close" aria-label="Close RSVP">&times;</button>
+      <p class="eyebrow">KINDLY RESPOND</p>
+      <h2 id="rsvp-title" class="section-heading">RSVP</h2>
+
+      <form id="rsvp-form" class="rsvp-form">
+        <label class="form-field">
+          <span>Full Name</span>
+          <input type="text" name="guestName" required placeholder="e.g., Ananya Sharma" />
+        </label>
+
+        <label class="form-field">
+          <span>Attending</span>
+          <select name="attendance" required>
+            <option value="yes">Joyfully Accepts</option>
+            <option value="no">Regretfully Declines</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span>Number of Guests</span>
+          <select name="guests">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span>Wishes for the Couple (Optional)</span>
+          <textarea name="message" rows="2" placeholder="Share a blessing or note..."></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-dark full-width">CONFIRM RESPONSE</button>
+      </form>
+
+      <div id="rsvp-success" class="rsvp-success" hidden>
+        <div class="success-seal" aria-hidden="true">&#10003;</div>
+        <h3>Thank You!</h3>
+        <p>Your response has been noted. We look forward to celebrating this special evening with you.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
