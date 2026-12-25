@@ -7,6 +7,10 @@
   --gold: #2D6FA8;
   --gold-dark: #1E4E79;
   --cloud-white: #F8FBFF;
+  --warm-ivory: #F7F2E9;
+  --champagne: #D9C7AD;
+  --muted-rose: #B98286;
+  --stationery-ink: #252321;
 }
 
 body {
@@ -85,4 +89,16 @@ body {
 
 .animate-cloud-fast {
   animation: cloudDriftFast 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-gentle-float,
+  .animate-pin-ripple,
+  .animate-seal-pulse,
+  .animate-cloud-slow,
+  .animate-cloud-fast,
+  .animate-bounce {
+    animation: none !important;
+  }
 }

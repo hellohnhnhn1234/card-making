@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut, Sparkles, User } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, Sparkles, User, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 
@@ -18,6 +18,20 @@ export default function Navbar() {
   const router = useRouter();
   const [user, setUser] = useState<NavUser | null>(null);
   const [navHidden, setNavHidden] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   useEffect(() => {
     if (!hasSupabaseEnv()) {
@@ -71,6 +85,7 @@ export default function Navbar() {
       const supabase = createClient();
       await supabase.auth.signOut();
     }
+    setMobileOpen(false);
     setUser(null);
     router.push("/");
     router.refresh();
@@ -78,23 +93,29 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-white/20 bg-gradient-to-r from-[#1A222B]/92 via-[#3B6285]/88 to-[#6A9ECA]/88 backdrop-blur-md text-white transition-all duration-500 ease-out ${
+      className={`sticky top-0 z-40 border-b border-white/20 bg-gradient-to-r from-[#1A222B]/94 via-[#2D4D6B]/92 to-[#4C7EA8]/92 backdrop-blur-md text-white transition-all duration-500 ease-out ${
         navHidden ? "-translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 group">
+      <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
           <span className="w-8 h-8 rounded-full bg-white/20 border border-white/35 text-white grid place-items-center text-xs font-editorial shadow-sm">
             I
           </span>
-          <span className="font-editorial text-2xl tracking-wide text-white">
-            InviteStory <span className="text-[#CFE6FA] italic text-lg">Studio</span>
+          <span className="font-editorial text-xl sm:text-2xl tracking-wide text-white">
+            InviteStory <span className="text-[#CFE6FA] italic text-base sm:text-lg">Studio</span>
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7 text-xs tracking-[0.18em] uppercase text-white/85">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-6 text-xs tracking-[0.16em] uppercase text-white/90"
+        >
           <Link href="/#templates" className="hover:text-white transition">
             Templates
+          </Link>
+          <Link href="/#how-it-works" className="hover:text-white transition">
+            How It Works
           </Link>
           <Link href="/studio" className="hover:text-white transition">
             Studio
@@ -104,7 +125,7 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {user ? (
             <>
               <Link
@@ -117,8 +138,9 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="p-2 rounded-full border border-white/20 bg-white/10 text-white/85 hover:text-white hover:bg-white/20 cursor-pointer"
+                className="hidden sm:inline-flex p-2 rounded-full border border-white/20 bg-white/10 text-white/85 hover:text-white hover:bg-white/20 cursor-pointer"
                 title="Sign out"
+                aria-label="Sign out"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -126,7 +148,7 @@ export default function Navbar() {
           ) : (
             <Link
               href="/auth"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/30 bg-white/15 text-xs font-medium tracking-wider uppercase text-white hover:bg-white/25 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/30 bg-white/15 text-xs font-medium tracking-wider uppercase text-white hover:bg-white/25 transition"
             >
               <User className="w-3.5 h-3.5" />
               Sign In
@@ -134,13 +156,95 @@ export default function Navbar() {
           )}
           <Link
             href="/studio"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#142233] text-xs font-semibold tracking-wider uppercase hover:bg-[#EAF3FC] transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white text-[#142233] text-xs font-semibold tracking-wider uppercase hover:bg-[#EAF3FC] transition shadow-sm"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#2D6FA8]" />
             Create
           </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            className="md:hidden p-2 rounded-full border border-white/25 bg-white/15 text-white hover:bg-white/25 transition cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Menu Drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-nav-menu"
+          className="md:hidden border-t border-white/15 bg-[#162230]/98 backdrop-blur-lg px-5 py-4 space-y-2"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            <Link
+              href="/#templates"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 rounded-xl text-xs tracking-[0.16em] uppercase text-white/90 hover:bg-white/10 transition"
+            >
+              Templates
+            </Link>
+            <Link
+              href="/#how-it-works"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 rounded-xl text-xs tracking-[0.16em] uppercase text-white/90 hover:bg-white/10 transition"
+            >
+              How It Works
+            </Link>
+            <Link
+              href="/studio"
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 rounded-xl text-xs tracking-[0.16em] uppercase text-white/90 hover:bg-white/10 transition"
+            >
+              Studio
+            </Link>
+            {user && (
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className="px-3 py-2.5 rounded-xl text-xs tracking-[0.16em] uppercase text-white/90 hover:bg-white/10 transition"
+              >
+                Dashboard ({user.name.split(" ")[0]})
+              </Link>
+            )}
+          </nav>
+
+          <div className="pt-2 border-t border-white/15 flex items-center justify-between gap-2">
+            {user ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 bg-white/10 text-xs uppercase tracking-wider text-white hover:bg-white/20 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Sign Out
+              </button>
+            ) : (
+              <Link
+                href="/auth"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 bg-white/10 text-xs uppercase tracking-wider text-white hover:bg-white/20"
+              >
+                <User className="w-3.5 h-3.5" />
+                Sign In
+              </Link>
+            )}
+            <Link
+              href="/studio"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#142233] text-xs font-semibold uppercase tracking-wider"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#2D6FA8]" />
+              Create Invitation
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

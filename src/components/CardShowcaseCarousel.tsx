@@ -86,7 +86,7 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     preset: TEMPLATE_PRESETS[4],
     title: "Milan & Zoe",
     subtitle: "Gulabi · Scratch & Bloom",
-    dateLabel: "16.10.26",
+    dateLabel: "16.10.27",
     bg: "#F4EBDC",
     ink: "#2C221E",
     accent: "#9E2A2B",
@@ -112,8 +112,11 @@ export default function CardShowcaseCarousel({
 }: {
   onSelectPreset: (preset: TemplatePreset) => void;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [offset, setOffset] = useState(0);
   const [cardSpacing, setCardSpacing] = useState(260);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const inViewRef = useRef(true);
   const offsetRef = useRef(0);
   const velocityRef = useRef(0);
   const isDraggingRef = useRef(false);
@@ -121,6 +124,29 @@ export default function CardShowcaseCarousel({
   const startXRef = useRef(0);
   const lastXRef = useRef(0);
   const movedDistRef = useRef(0);
+
+  // Detect prefers-reduced-motion
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Pause carousel loop when off-screen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Responsive card spacing for mobile vs desktop
   useEffect(() => {
@@ -132,24 +158,25 @@ export default function CardShowcaseCarousel({
     return () => window.removeEventListener("resize", updateSpacing);
   }, []);
 
-  // Smooth animation loop: auto-drift + inertia momentum
+  // Smooth animation loop: auto-drift + inertia momentum (only when visible)
   useEffect(() => {
     let rafId = 0;
     const tick = () => {
-      if (!isDraggingRef.current) {
+      if (inViewRef.current && !isDraggingRef.current) {
         if (Math.abs(velocityRef.current) > 0.001) {
           offsetRef.current += velocityRef.current;
           velocityRef.current *= 0.94;
-        } else if (!isHoveredRef.current) {
+          setOffset(offsetRef.current);
+        } else if (!isHoveredRef.current && !reducedMotion) {
           offsetRef.current += 0.0038; // gentle continuous glide
+          setOffset(offsetRef.current);
         }
-        setOffset(offsetRef.current);
       }
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [reducedMotion]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true;
@@ -189,7 +216,23 @@ export default function CardShowcaseCarousel({
   const total = SHOWCASE_CARDS.length;
 
   return (
-    <section className="relative py-6 sm:py-10 overflow-hidden select-none">
+    <section
+      id="explore-invitations"
+      ref={sectionRef}
+      className="relative py-10 sm:py-14 overflow-hidden select-none"
+    >
+      <div className="max-w-5xl mx-auto px-5 text-center mb-4">
+        <p className="text-[10px] tracking-[0.28em] uppercase text-[#4B6884]">
+          EXPLORE INVITATIONS
+        </p>
+        <h2 className="font-editorial text-3xl sm:text-4xl text-[#142233] mt-1">
+          Signature Designs, <span className="italic text-[#2D6FA8]">In Motion</span>
+        </h2>
+        <p className="text-xs text-[#4B6884] mt-1.5">
+          Drag, use arrows, or select any card to preview live
+        </p>
+      </div>
+
       {/* 3D Curved Stage */}
       <div
         className="relative h-[370px] sm:h-[440px] w-full flex items-center justify-center cursor-grab active:cursor-grabbing"
@@ -225,8 +268,17 @@ export default function CardShowcaseCarousel({
           return (
             <div
               key={card.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Preview ${card.title} — ${card.subtitle}`}
               onClick={() => {
                 if (movedDistRef.current < 8) {
+                  onSelectPreset(card.preset);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
                   onSelectPreset(card.preset);
                 }
               }}
@@ -237,7 +289,7 @@ export default function CardShowcaseCarousel({
                 backgroundColor: card.bg,
                 color: card.ink,
               }}
-              className="absolute w-[210px] sm:w-[250px] h-[330px] sm:h-[395px] rounded-[24px] border border-[#B69558]/35 shadow-[0_24px_50px_rgba(30,27,24,0.18)] overflow-hidden flex flex-col items-center justify-between p-5 text-center transition-shadow hover:shadow-[0_28px_60px_rgba(30,27,24,0.28)] cursor-pointer"
+              className="absolute w-[210px] sm:w-[250px] h-[330px] sm:h-[395px] rounded-[24px] border border-[#B69558]/35 shadow-[0_24px_50px_rgba(30,27,24,0.18)] overflow-hidden flex flex-col items-center justify-between p-5 text-center transition-shadow hover:shadow-[0_28px_60px_rgba(30,27,24,0.28)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D6FA8]"
             >
               {card.isEnvelope ? (
                 <>
