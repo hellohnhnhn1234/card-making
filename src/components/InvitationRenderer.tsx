@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Calendar, Check, MapPin, Share2, Sparkles, X } from "lucide-react";
 import type { InvitationData } from "@/lib/templates";
 import GulabiBloomCard from "@/components/GulabiBloomCard";
+import ScratchRevealCard from "@/components/ScratchRevealCard";
 
 interface InvitationRendererProps {
   data: InvitationData;
@@ -244,8 +245,10 @@ export default function InvitationRenderer({
     const mm = String(d.getMonth() + 1).padStart(2, "0");
     const yy = String(d.getFullYear()).slice(-2);
     const full = d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const monthDayYear = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    const weekday = d.toLocaleDateString("en-US", { weekday: "long" }).toUpperCase();
     const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + " ONWARDS";
-    return { short: `${dd} . ${mm} . ${yy}`, full, time };
+    return { short: `${dd} . ${mm} . ${yy}`, full, monthDayYear, weekday, time };
   }, [data.eventDate]);
 
   const googleCalHref = useMemo(() => {
@@ -617,6 +620,11 @@ export default function InvitationRenderer({
           <p className="font-editorial text-3xl sm:text-4xl tracking-[0.16em] mt-2">{formattedDate.short}</p>
 
           {/* Arch Portrait / Cover */}
+          {data.blessingText && (
+            <p className="text-lg sm:text-xl mb-3 opacity-85" style={{ color: accent }}>
+              {data.blessingText}
+            </p>
+          )}
           <div className="relative w-60 sm:w-72 my-7">
             <div
               className="rounded-t-full rounded-b-2xl overflow-hidden border p-2 shadow-lg animate-gentle-float"
@@ -655,6 +663,17 @@ export default function InvitationRenderer({
           </p>
         </section>
 
+        {/* SCRATCH TO REVEAL DATE CARD */}
+        <section className="max-w-lg mx-auto px-6 py-10">
+          <ScratchRevealCard
+            dateLabel={formattedDate.monthDayYear ?? formattedDate.full}
+            weekdayLabel={formattedDate.weekday ?? "CELEBRATION"}
+            timeLabel={formattedDate.time}
+            accent={accent}
+            isDark={isDark}
+          />
+        </section>
+
         {/* LIVE COUNTDOWN */}
         <section className="max-w-lg mx-auto px-6 py-10 text-center">
           <p className={`text-[10px] tracking-[0.28em] uppercase ${mutedClass}`}>COUNTING EVERY MOMENT</p>
@@ -677,30 +696,64 @@ export default function InvitationRenderer({
           </div>
         </section>
 
-        {/* MULTI-EVENT ITINERARY */}
+        {/* MULTI-EVENT ITINERARY (TORN-PAPER TIMELINE) */}
         {data.events && data.events.length > 0 && (
           <section className="max-w-lg mx-auto px-6 py-10 text-center">
-            <p className={`text-[10px] tracking-[0.28em] uppercase ${mutedClass}`}>CELEBRATION SCHEDULE</p>
-            <h2 className="font-editorial text-3xl mt-1 mb-6">Events &amp; Gatherings</h2>
+            <div
+              className={`rounded-3xl border px-6 py-9 shadow-md ${cardClass}`}
+              style={{
+                borderStyle: "dashed",
+                borderColor: `${accent}55`,
+              }}
+            >
+              <p className={`text-[10px] tracking-[0.28em] uppercase ${mutedClass}`}>
+                CELEBRATION SCHEDULE
+              </p>
+              <h2 className="font-script text-4xl sm:text-5xl mt-1 mb-7" style={{ color: accent }}>
+                Schedule of Events
+              </h2>
 
-            <div className="space-y-3.5">
-              {data.events.map((ev, idx) => (
+              <div className="relative max-w-xs mx-auto space-y-6 text-left">
                 <div
-                  key={`${ev.name}-${idx}`}
-                  className={`rounded-2xl border p-5 text-left flex items-center justify-between gap-4 shadow-sm ${cardClass}`}
-                >
-                  <div>
-                    <h3 className="font-editorial text-2xl">{ev.name}</h3>
-                    <p className={`text-xs mt-1 ${mutedClass}`}>{ev.venue}</p>
+                  className="absolute left-[4.3rem] top-2 bottom-2 w-px"
+                  style={{ backgroundColor: `${accent}44` }}
+                  aria-hidden="true"
+                />
+                {data.events.map((ev, idx) => (
+                  <div key={`${ev.name}-${idx}`} className="relative flex items-start gap-5">
+                    <div className="w-14 shrink-0 text-right pt-0.5">
+                      <p className="font-editorial text-sm font-semibold" style={{ color: accent }}>
+                        {ev.time.replace(/\s*Onwards/i, "")}
+                      </p>
+                      <p className={`text-[9px] uppercase tracking-wider ${mutedClass}`}>
+                        {ev.date}
+                      </p>
+                    </div>
+                    <span
+                      className="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ring-4"
+                      style={{
+                        backgroundColor: accent,
+                        boxShadow: `0 0 0 4px ${isDark ? "#1C1A17" : "#FFFFFF"}`,
+                      }}
+                    />
+                    <div>
+                      <h3 className="font-editorial text-xl">{ev.name}</h3>
+                      <p className={`text-xs mt-0.5 ${mutedClass}`}>{ev.venue}</p>
+                    </div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-[11px] font-semibold tracking-wider uppercase" style={{ color: accent }}>
-                      {ev.date}
-                    </p>
-                    <p className={`text-[10px] mt-0.5 ${mutedClass}`}>{ev.time}</p>
-                  </div>
+                ))}
+              </div>
+
+              {data.dressCode && (
+                <div className="mt-8 pt-6 border-t" style={{ borderColor: `${accent}33` }}>
+                  <p className="font-script text-3xl" style={{ color: accent }}>
+                    Dress Code
+                  </p>
+                  <p className={`text-xs mt-1.5 leading-relaxed ${mutedClass}`}>
+                    {data.dressCode}
+                  </p>
                 </div>
-              ))}
+              )}
             </div>
           </section>
         )}

@@ -1,13 +1,29 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { hashPassword, setSessionCookie } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
+import { syncUserRecord } from "@/lib/auth";
 
 export async function POST(req: Request) {
+  if (!hasSupabaseEnv()) {
+    return NextResponse.json(
+      {
+        error:
+          "Supabase is not configured. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to .env.",
+      },
+      { status: 503 }
+    );
+  }
+
   try {
     const body = await req.json();
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
+    const rawNext = String(body.next || "/dashboard");
+    const safeNext =
+      rawNext.startsWith("/") && !rawNext.startsWith("//")
+        ? rawNext
+        : "/dashboard";
 
     if (!name || !email || password.length < 6) {
       return NextResponse.json(
@@ -16,25 +32,42 @@ export async function POST(req: Request) {
       );
     }
 
-    const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) {
+    const origin = new URL(req.url).origin;
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: name },
+        emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`,
+      },
+    });
+
+    if (error || !data.user || !data.user.email) {
       return NextResponse.json(
-        { error: "An account with this email already exists." },
-        { status: 409 }
+        { error: error?.message || "Registration failed." },
+        { status: 400 }
       );
     }
 
-    const user = await prisma.user.create({
-      data: {
-        name,
-        email,
-        passwordHash: hashPassword(password),
-      },
-      select: { id: true, name: true, email: true },
+    // Save signup details in the local database immediately
+    const user = await syncUserRecord({
+      id: data.user.id,
+      email: data.user.email,
+      name,
     });
 
-    await setSessionCookie(user.id);
-    return NextResponse.json({ user }, { status: 201 });
+    return NextResponse.json(
+      {
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
+        needsEmailConfirmation: !data.session,
+      },
+      { status: 201 }
+    );
   } catch {
     return NextResponse.json({ error: "Registration failed." }, { status: 500 });
   }

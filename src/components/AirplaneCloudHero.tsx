@@ -51,9 +51,9 @@ export default function AirplaneCloudHero() {
         setProgress(smoothRef.current);
       }
 
-      // Temporarily hide navbar while zooming into the window until video finishes (4% -> 74%)
+      // Temporarily hide navbar while zooming into the window (4% -> 72%)
       const p = smoothRef.current;
-      const shouldHideNav = p > 0.04 && p < 0.74;
+      const shouldHideNav = p > 0.04 && p < 0.72;
       if (shouldHideNav !== lastHidden) {
         lastHidden = shouldHideNav;
         window.dispatchEvent(
@@ -61,12 +61,19 @@ export default function AirplaneCloudHero() {
         );
       }
 
-      // Scrub the airplane-to-clouds video smoothly across 0% -> 74% scroll
+      // Scroll-scrub the airplane-to-clouds video across 0% -> 65% scroll.
+      // Guard with !video.seeking so consecutive rAF ticks don't cancel in-flight frame decodes.
       const video = videoRef.current;
-      if (video && video.readyState >= 2 && Number.isFinite(video.duration) && video.duration > 0) {
-        const videoP = clamp(smoothRef.current / 0.74, 0, 1);
+      if (
+        video &&
+        !video.seeking &&
+        video.readyState >= 1 &&
+        Number.isFinite(video.duration) &&
+        video.duration > 0
+      ) {
+        const videoP = clamp(p / 0.65, 0, 1);
         const desiredTime = videoP * Math.max(0, video.duration - 0.04);
-        if (Math.abs(video.currentTime - desiredTime) > 0.015) {
+        if (Math.abs(video.currentTime - desiredTime) > 0.03) {
           video.currentTime = desiredTime;
         }
       }
@@ -83,17 +90,31 @@ export default function AirplaneCloudHero() {
     };
   }, []);
 
+  // Prime video metadata at frame 0 without auto-playing
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const onLoaded = () => {
+      video.pause();
+      if (video.currentTime === 0) {
+        video.currentTime = 0.001;
+      }
+    };
+    video.addEventListener("loadedmetadata", onLoaded);
+    return () => video.removeEventListener("loadedmetadata", onLoaded);
+  }, []);
+
   // Medium-paced phase curves
-  // 1) Cabin side copy fades & drifts out gently between 0% and 32%
-  const cabinOpacity = 1 - clamp(progress / 0.3, 0, 1);
-  const sideShift = clamp(progress / 0.32, 0, 1) * 56;
+  // 1) Cabin side copy fades & drifts out gently between 0% and 28%
+  const cabinOpacity = 1 - clamp(progress / 0.28, 0, 1);
+  const sideShift = clamp(progress / 0.3, 0, 1) * 56;
 
   // 2) Soft cloudy atmosphere overlay blends bottom edge into the page theme
-  const cloudMistOpacity = clamp((progress - 0.55) / 0.4, 0, 1);
+  const cloudMistOpacity = clamp((progress - 0.45) / 0.4, 0, 1);
 
-  // 3) Invitation card rises & opens smoothly inside the clouds between 54% and 90%
-  const cardP = clamp((progress - 0.54) / 0.34, 0, 1);
-  const flapOpenP = clamp((progress - 0.62) / 0.28, 0, 1);
+  // 3) Invitation card rises & opens smoothly as the camera exits the window into the clouds (42% -> 68%)
+  const cardP = clamp((progress - 0.42) / 0.26, 0, 1);
+  const flapOpenP = clamp((progress - 0.52) / 0.24, 0, 1);
 
   return (
     <section ref={wrapperRef} className="relative h-[380vh] w-full">

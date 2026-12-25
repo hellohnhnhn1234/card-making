@@ -7,6 +7,8 @@ import Navbar from "@/components/Navbar";
 import AirplaneCloudHero from "@/components/AirplaneCloudHero";
 import CardShowcaseCarousel from "@/components/CardShowcaseCarousel";
 import InvitationRenderer from "@/components/InvitationRenderer";
+import HowItWorksInteractive from "@/components/HowItWorksInteractive";
+import Footer from "@/components/Footer";
 import { TEMPLATE_PRESETS, type TemplatePreset } from "@/lib/templates";
 
 const CATEGORIES = [
@@ -32,6 +34,9 @@ export default function HomePage() {
 
       {/* AIRPLANE WINDOW SCROLL-INTO-CLOUDS HERO */}
       <AirplaneCloudHero />
+
+      {/* INTERACTIVE HOW IT WORKS + PHONE MOCKUP (2ND SECTION) */}
+      <HowItWorksInteractive />
 
       {/* 3D CURVED INTERACTIVE CARD CAROUSEL */}
       <CardShowcaseCarousel onSelectPreset={(preset) => setPreviewPreset(preset)} />
@@ -150,8 +155,8 @@ export default function HomePage() {
           {[
             {
               icon: Sparkles,
-              title: "Gatefold & Particle Animations",
-              desc: "Every card opens with a tactile wax-seal gatefold curtain and drifting gold petals or celebratory confetti.",
+              title: "Gatefold & Scratch-to-Reveal",
+              desc: "Every card opens with a tactile wax-seal gatefold curtain, drifting gold petals, and an interactive foil scratch-to-reveal date.",
             },
             {
               icon: Calendar,
@@ -172,6 +177,49 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* FAQS */}
+      <section id="faqs" className="max-w-4xl mx-auto px-5 py-16">
+        <div className="text-center mb-10">
+          <p className="text-[10px] tracking-[0.28em] uppercase text-[#4B6884]">
+            QUESTIONS &amp; ANSWERS
+          </p>
+          <h2 className="font-editorial text-4xl mt-1 text-[#142233]">
+            Frequently Asked
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {[
+            {
+              q: "Do I need an account before creating?",
+              a: "Yes — signing up or signing in takes seconds and ensures your invitations, custom URLs, and guest RSVPs are safely saved to your Dashboard.",
+            },
+            {
+              q: "How do guests open the invitation?",
+              a: "Share your single custom link on WhatsApp or anywhere else. Guests open it directly in their phone browser — no app install required.",
+            },
+            {
+              q: "Can I edit details after publishing?",
+              a: "Anytime! Open any saved invitation from your Dashboard to update timings, venue maps, dress code, or cover photos.",
+            },
+            {
+              q: "How does the Scratch-to-Reveal card work?",
+              a: "Every invitation includes a gold-foil canvas card guests can scratch with their finger or mouse to uncover your wedding date and time.",
+            },
+          ].map((item) => (
+            <div
+              key={item.q}
+              className="rounded-2xl bg-white/85 border border-[#B69558]/25 p-6 shadow-xs"
+            >
+              <h3 className="font-editorial text-xl text-[#1E1B18] mb-2">{item.q}</h3>
+              <p className="text-xs text-[#5C5349] leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Footer />
 
       {/* LIVE TEMPLATE PREVIEW MODAL */}
       {previewPreset && (

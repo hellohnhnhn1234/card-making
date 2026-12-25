@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, LogOut, Sparkles, User } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
 
 interface NavUser {
   id: string;
@@ -18,10 +20,40 @@ export default function Navbar() {
   const [navHidden, setNavHidden] = useState(false);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => setUser(d.user || null))
-      .catch(() => setUser(null));
+    if (!hasSupabaseEnv()) {
+      setUser(null);
+      return;
+    }
+
+    const supabase = createClient();
+    const syncUser = () => {
+      supabase.auth
+        .getUser()
+        .then(({ data }) => {
+          const u = data.user;
+          if (!u || !u.email) {
+            setUser(null);
+            return;
+          }
+          const displayName =
+            (typeof u.user_metadata?.full_name === "string" &&
+              u.user_metadata.full_name.trim()) ||
+            (typeof u.user_metadata?.name === "string" &&
+              u.user_metadata.name.trim()) ||
+            u.email.split("@")[0];
+          setUser({ id: u.id, name: displayName, email: u.email });
+        })
+        .catch(() => setUser(null));
+    };
+
+    syncUser();
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => {
+      syncUser();
+    });
+
+    return () => subscription.unsubscribe();
   }, [pathname]);
 
   useEffect(() => {
@@ -35,7 +67,10 @@ export default function Navbar() {
   }, [pathname]);
 
   const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
+    if (hasSupabaseEnv()) {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    }
     setUser(null);
     router.push("/");
     router.refresh();

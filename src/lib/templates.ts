@@ -22,6 +22,8 @@ export interface InvitationData {
   accentColor: string;
   animationStyle: "gatefold" | "envelope-fade" | "confetti-burst" | "petal-bloom";
   particlesEnabled: boolean;
+  dressCode?: string;
+  blessingText?: string;
   events: ItineraryEvent[];
   published?: boolean;
 }
@@ -67,10 +69,11 @@ export const TEMPLATE_PRESETS: TemplatePreset[] = [
       mapUrl: "https://maps.google.com/?q=Navrangpura,Ahmedabad,Gujarat+380009",
       storyQuote:
         "Together with their families, we invite you to share in the joy of our wedding — an evening of blessings, laughter, music, and cherished memories.",
-      coverImage: "/assets/couple-hero.jpg",
+      coverImage: "https://images.unsplash.com/photo-1670529776180-60e4132ab90c?auto=format&fit=crop&w=1200&q=80",
       accentColor: "#B69558",
       animationStyle: "gatefold",
       particlesEnabled: true,
+      dressCode: "Pastel & Ivory Formal · Kindly avoid deep red attire",
       events: [
         { name: "Mehendi & Sangeet", date: "13 Feb 2027", time: "5:00 PM Onwards", venue: "Courtyard Lawn" },
         { name: "Wedding Ceremony", date: "14 Feb 2027", time: "7:00 PM Onwards", venue: "The Grand Bhavan" },
@@ -102,10 +105,12 @@ export const TEMPLATE_PRESETS: TemplatePreset[] = [
       mapUrl: "https://maps.google.com/?q=Banjara+Hills,Hyderabad",
       storyQuote:
         "With the blessings of Allah and our families, we invite you to share in the joy of our Nikah as two hearts become one.",
-      coverImage: "/assets/couple-hero.jpg",
+      coverImage: "https://images.unsplash.com/photo-1625076932159-61a032e2b7ad?auto=format&fit=crop&w=1200&q=80",
       accentColor: "#A88444",
       animationStyle: "envelope-fade",
       particlesEnabled: true,
+      blessingText: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      dressCode: "Traditional Ivory, Champagne & Sage",
       events: [
         { name: "Nikah Ceremony", date: "19 Feb 2027", time: "6:00 PM Onwards", venue: "Noor-e-Zahra Grand Masjid" },
         { name: "Walima Dinner", date: "20 Feb 2027", time: "7:30 PM Onwards", venue: "Falaknuma Pavilion" },
@@ -137,10 +142,11 @@ export const TEMPLATE_PRESETS: TemplatePreset[] = [
       mapUrl: "https://maps.google.com/?q=Colaba,Mumbai",
       storyQuote:
         "Raise a glass with us as we celebrate love, music, and new beginnings beneath the midnight skyline.",
-      coverImage: "/assets/venue-bokeh.jpg",
+      coverImage: "https://images.unsplash.com/photo-1791394550126-bb4fa4ad7b2e?auto=format&fit=crop&w=1200&q=80",
       accentColor: "#D6BC88",
       animationStyle: "gatefold",
       particlesEnabled: true,
+      dressCode: "Black Tie & Champagne Gold",
       events: [
         { name: "Cocktail Hour", date: "06 Mar 2027", time: "8:00 PM", venue: "Skyline Terrace" },
         { name: "Gala Dinner & Afterparty", date: "06 Mar 2027", time: "9:30 PM", venue: "Grand Ballroom" },
@@ -172,10 +178,11 @@ export const TEMPLATE_PRESETS: TemplatePreset[] = [
       mapUrl: "https://maps.google.com/?q=Indiranagar,Bengaluru",
       storyQuote:
         "Good music, warm candlelight, and my favorite people in one room — come celebrate another trip around the sun!",
-      coverImage: "/assets/floral-corner.jpg",
+      coverImage: "https://images.unsplash.com/photo-1771142480968-6036543055f7?auto=format&fit=crop&w=1200&q=80",
       accentColor: "#C87D55",
       animationStyle: "confetti-burst",
       particlesEnabled: true,
+      dressCode: "Cocktail Chic & Warm Neutrals",
       events: [
         { name: "Welcome Drinks & Polaroids", date: "10 Apr 2027", time: "7:30 PM", venue: "Garden Patio" },
         { name: "Cake Cutting & DJ Night", date: "10 Apr 2027", time: "9:00 PM", venue: "Glasshouse Lounge" },
@@ -207,10 +214,11 @@ export const TEMPLATE_PRESETS: TemplatePreset[] = [
       mapUrl: "https://maps.google.com/?q=The+Leela+Palace,Bengaluru",
       storyQuote:
         "Two hearts, one beautiful journey. Joyfully invite you to celebrate the wedding of Milan & Zoe.",
-      coverImage: "/assets/floral-corner.jpg",
+      coverImage: "https://images.unsplash.com/photo-1782038522861-22e8c23c96e5?auto=format&fit=crop&w=1200&q=80",
       accentColor: "#9E2A2B",
       animationStyle: "petal-bloom",
       particlesEnabled: true,
+      dressCode: "Soft Blush, Cream & Botanical Prints",
       events: [
         { name: "Welcome Night", date: "15 Oct 2026", time: "5:00 PM", venue: "The Leela Palace Bengaluru" },
         { name: "Ceremony", date: "16 Oct 2026", time: "7:00 PM", venue: "The Leela Palace Bengaluru" },

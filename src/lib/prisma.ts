@@ -120,13 +120,18 @@ export const prisma = {
         createdAt: new Date(String(row.createdAt)),
       };
     },
-    async create({ data }: { data: { name: string; email: string; passwordHash: string }; select?: unknown }) {
+    async create({
+      data,
+    }: {
+      data: { id?: string; name: string; email: string; passwordHash?: string | null };
+      select?: unknown;
+    }) {
       const db = getDb();
-      const id = cuid();
+      const id = data.id || cuid();
       const now = new Date().toISOString();
       db.prepare(
         `INSERT INTO "User" (id, name, email, passwordHash, createdAt) VALUES (?, ?, ?, ?, ?)`
-      ).run(id, data.name, data.email, data.passwordHash, now);
+      ).run(id, data.name, data.email, data.passwordHash ?? "", now);
       return { id, name: data.name, email: data.email, createdAt: new Date(now) };
     },
   },
